@@ -21,4 +21,14 @@ do
     local AutoFarmTab = Window:Page({Name = "Auto Farms", Columns = 2})
     
     local NPCFarm = Tab:Section({Name = "Auto NPC Farm", Side = 1})
+    
+    local NPCFarmToggle = NPCFarm:Toggle({
+        Name = "Enable Auto Farm",
+        Default = false,
+        Flag = "Toggle",
+        Risky = true,
+        Callback = function(v) 
+            print(v and "Auto Farm Enabled" or "Auto Farm Disabled")
+        end
+    })
 end
