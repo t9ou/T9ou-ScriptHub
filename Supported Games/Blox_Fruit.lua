@@ -4,7 +4,7 @@
 local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/i77lhm/Libraries/refs/heads/main/Utopia/Library.lua"))()
 
 local Window = Library:Window({
-    Name = "T 9 O U | Arsenal",
+    Name = "T 9 O U | Blox Fruit",
     GradientTitle = {
         Enabled = true,
         Start = Color3.fromRGB(255, 255, 255),
@@ -13,3 +13,12 @@ local Window = Library:Window({
         Speed = 1
     }
 })
+
+--=========================
+-- Auto Farms
+--=========================
+do
+    local AutoFarmTab = Window:Page({Name = "Auto Farms", Columns = 2})
+    
+    local NPCFarm = Tab:Section({Name = "Auto NPC Farm", Side = 1})
+end
