@@ -48,7 +48,7 @@ do
     local SelectIsland = IslandTP:Dropdown({
         Name = "Select Island:",
         Flag = "SelectIsland",
-        Items = Islands,
+        Items = {"Starter Island", "Jungle Island", "Desert Island", "Snow Island", "Sailor Island", "Shibuya Station", "Hollow Island", "Boss Island", "Dungeon Island", "Shinjuku Island", "Slime Island", "Academy Island", "Judgement Island", "Soul Dominion", "Ninja Island", "Lawless Island", "Tower Island", "Easter Island", "World Island"},
         Multi = false,
         Default = nil,
         Callback = function(v) 
