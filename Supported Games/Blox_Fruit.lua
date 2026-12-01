@@ -20,26 +20,27 @@ local Window = Library:Window({
 --=========================
 do
     local Islands ={
-        "Starter Island", 
-        "Jungle Island", 
-        "Desert Island", 
-        "Snow Island", 
-        "Sailor Island", 
-        "Shibuya Station", 
-        "Hollow Island", 
-        "Boss Island", 
-        "Dungeon Island", 
-        "Shinjuku Island", 
-        "Slime Island", 
-        "Academy Island", 
-        "Judgement Island", 
-        "Soul Dominion", 
-        "Ninja Island", 
-        "Lawless Island", 
-        "Tower Island", 
-        "Easter Island", 
-        "World Island"
+        ["Starter Island"] = CFrame.new()
+        ["Jungle Island"] = CFrame.new()
+        ["Desert Island"] = CFrame.new()
+        ["Snow Island"] = CFrame.new()
+        ["Sailor Island"] = CFrame.new()
+        ["Shibuya Station"] = CFrame.new()
+        ["Hollow Island"] = CFrame.new()
+        ["Boss Island"] = CFrame.new()
+        ["Dungeon Island"] = CFrame.new()
+        ["Shinjuku Island"] = CFrame.new()
+        ["Slime Island"] = CFrame.new()
+        ["Academy Island"] = CFrame.new()
+        ["Judgement Island"] = CFrame.new()
+        ["Soul Dominion"] = CFrame.new()
+        ["Ninja Island"] = CFrame.new()
+        ["Lawless Island"] = CFrame.new()
+        ["Tower Island"] = CFrame.new()
+        ["Easter Island"] = CFrame.new()
+        ["World Island"] = CFrame.new()
     }
+    local Player = game.Players.LocalPlayer.Character.HumanoidRootPart
     
     local TeleportTab = Window:Page({Name = "Teleport", Columns = 2})
     local IslandTP = TeleportTab:Section({Name = "Island TP", Side = 1})
