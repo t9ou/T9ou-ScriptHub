@@ -26,23 +26,7 @@ local IslandTP = TeleportTab:Section({Name = "Island TP", Side = 1})
     local SelectIslandSection = IslandTP:Dropdown({
         Name = "Select Island:",
         Flag = "SelectIsland",
-        Items = {
-            "Pirate Starter Island",
-            "Marine Starter Island",
-            "Jungle",
-            "Pirate Village",
-            "Desert",
-            "Frozen Village",
-            "Middle Town",
-            "Marine Fortress",
-            "Skylands",
-            "Prison",
-            "Colosseum",
-            "Magma Village",
-            "Underwater City",
-            "Upper Skylands",
-            "Fountain City"
-        },
+        Items = {"Pirate Starter Island", "Marine Starter Island", "Jungle", "Pirate Village", "Desert", "Frozen Village", "Middle Town", "Marine Fortress", "Skylands", "Prison", "Colosseum", "Magma Village", "Underwater City", "Upper Skylands", "Fountain City"},
         Multi = false,
         Default = nil,
         Callback = function(v) 
@@ -54,7 +38,7 @@ local IslandTP = TeleportTab:Section({Name = "Island TP", Side = 1})
         Name = "Teleport To Island",
         Risky = true,
         Callback = function() 
-            
+            print("Teleporting")
         end
     })
 end
