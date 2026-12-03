@@ -20,6 +20,10 @@ local Window = Library:Window({
 -- Teleport Tab
 --=========================
 do
+local TweenService = game:GetService("TweenService")
+local Tween = TweenService:Create(game.Players.LocalPlayer.Character.HumanoidRootPart, TweenInfo.new(2), {CFrame = CFrame.new(870.812134, 14.8543873, 1469.11426)})
+Tween:Play()
+
 local TeleportTab = Window:Page({Name = "Teleport", Columns = 2})
 local IslandTP = TeleportTab:Section({Name = "Island TP", Side = 1})
 
