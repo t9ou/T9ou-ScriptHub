@@ -41,6 +41,7 @@ local IslandTP = TeleportTab:Section({Name = "Island TP", Side = 1})
             "Magma Village",
             "Underwater City",
             "Upper Skylands",
+            "Fountain City"
         },
         Multi = false,
         Default = nil,
