@@ -49,6 +49,14 @@ local IslandTP = TeleportTab:Section({Name = "Island TP", Side = 1})
             print("Selected Island:", tostring(v))
         end
     })
+
+    local IslandTPButton = IslandTP:Button({
+        Name = "Teleport To Island",
+        Risky = true,
+        Callback = function() 
+            
+        end
+    })
 end
 
 
