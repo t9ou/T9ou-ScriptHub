@@ -1,1 +1,49 @@
-if game.PlaceId == 
+if game.PlaceId == 2753915549 then
+--=========================
+-- Sea 1
+--=========================
+
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/i77lhm/Libraries/refs/heads/main/Utopia/Library.lua"))()
+
+local Window = Library:Window({
+    Name = "T 9 O U | Blox Fruit",
+    GradientTitle = {
+        Enabled = true,
+        Start = Color3.fromRGB(255, 255, 255),
+        Middle = Color3.fromRGB(0, 251, 255),
+        End = Color3.fromRGB(50, 135, 168),
+        Speed = 1
+    }
+})
+
+--=========================
+-- Teleport Tab
+--=========================
+do
+local TeleportTab = Window:Page({Name = "Teleport", Columns = 2})
+local IslandTP = TeleportTab:Section({Name = "Island TP", Side = 1})
+
+    local SelectIslandSection = IslandTP:Dropdown({
+        Name = "Select Island:",
+        Flag = "SelectIsland",
+        Items = {
+            "Pirate Starter Island (1+ LVL)",
+            "Marine Starter Island (1+ LVL)",
+            "Jungle (15+ LVL)",
+            "Pirate Village (30+ LVL",
+            "Desert (60+ LVL)",
+            "Frozen Village (90+ LVL)",
+            "Middle Town (100+ LVL)",
+            "Marine Fortress (120+ LVL)",
+            
+        },
+        Multi = false,
+        Default = nil,
+        Callback = function(v) 
+            print("Selected Island:", tostring(v))
+        end
+    })
+end
+
+
+end
