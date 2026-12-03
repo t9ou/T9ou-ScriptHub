@@ -26,11 +26,11 @@ local IslandTP = TeleportTab:Section({Name = "Island TP", Side = 1})
 local IslandPosition = {
     ["Pirate Starter Island"] = CFrame.new(872.755066, 14.8543863, 1470.63745), 
     ["Marine Starter Island"] = CFrame.new(-2699.50269, 31.7802448, 2028.63416), 
-    ["Jungle"] = CFrame.new(), 
+    ["Jungle"] = CFrame.new(-1550.56921, 30.4778919, 404.794342), 
     ["Pirate Village"] = CFrame.new(), 
     ["Desert"] = CFrame.new(), 
     ["Frozen Village"] = CFrame.new(), 
-    ["Middle Town"] = CFrame.new(), 
+    ["Middle Town"] = CFrame.new(-420.504913, 9.09380913, 1508.68982), 
     ["Marine Fortress"] = CFrame.new(), 
     ["Skylands"] = CFrame.new(), 
     ["Prison"] = CFrame.new(), 
