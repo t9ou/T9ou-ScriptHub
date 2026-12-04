@@ -33,12 +33,12 @@ local IslandPosition = {
     ["Middle Town"] = CFrame.new(-420.504913, 9.09380913, 1508.68982), 
     ["Marine Fortress"] = CFrame.new(-4745.33838, 14.2623482, 4220.79688), 
     ["Skylands"] = CFrame.new(-5124.97998, 279.323273, -855.11499), 
-    ["Prison"] = CFrame.new(), 
-    ["Colosseum"] = CFrame.new(), 
+    ["Prison"] = CFrame.new(5082.72754, 19.6027031, 738.082581, -0.208182603, 4.23655315e-08, -0.978089988, 6.5030072e-08, 1, 2.94731581e-08, 0.978089988, -5.74694603e-08, -0.208182603), 
+    ["Colosseum"] = CFrame.new(-1318.3927, 12.5325251, -2821.40259, 0.869734347, -6.66356001e-08, 0.49352017, 7.83823069e-08, 1, -3.1127152e-09, -0.49352017, 4.13904857e-08, 0.869734347), 
     ["Magma Village"] = CFrame.new(), 
     ["Underwater City"] = CFrame.new(), 
     ["Upper Skylands"] = CFrame.new(), 
-    ["Fountain City"] = CFrame.new(), 
+    ["Fountain City"] = CFrame.new(5168.77441, 76.1401291, 4044.93726, -0.89212501, 6.03106116e-08, -0.451788634, 5.79684603e-08, 1, 1.9025487e-08, 0.451788634, -9.21637877e-09, -0.89212501), 
 }
 
 local SelectedIsland = nil
