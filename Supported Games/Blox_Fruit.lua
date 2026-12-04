@@ -70,7 +70,7 @@ local SelectedIsland = nil
                 
                 if Character and Character:FindFirstChild("HumanoidRootPart") then
                     
-                    TweenService:Create(Character.HumanoidRootPart, TweenInfo.new(19, Enum.EasingStyle.Linear), {CFrame = TargetCFrame}):Play()
+                    TweenService:Create(Character.HumanoidRootPart, TweenInfo.new(18, Enum.EasingStyle.Linear), {CFrame = TargetCFrame}):Play()
                 end
             end
             Library:Notification("Teleporting to: " .. tostring(SelectedIsland), 5, Color3.fromRGB(0, 255, 0))
