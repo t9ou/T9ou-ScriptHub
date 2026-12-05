@@ -59,40 +59,90 @@ local SelectedIsland = nil
         Name = "Teleport To Island",
         Risky = true,
         Callback = function()
-            if not SelectedIsland then
-                return
-            end
+    if not SelectedIsland then
+        return
+    end
+    
+    local TargetCFrame = IslandPosition[SelectedIsland]
+    
+    if TargetCFrame then
+        local RunService = game:GetService("RunService")
+        local UserInputService = game:GetService("UserInputService")
+        local Character = game.Players.LocalPlayer.Character
+        local Camera = workspace.CurrentCamera
+        
+        if Character and Character:FindFirstChild("HumanoidRootPart") then
+            local Hrp = Character.HumanoidRootPart
             
-            local TargetCFrame = IslandPosition[SelectedIsland]
+            -- Elmentjük az eredeti kameratípust
+            local OriginalCameraType = Camera.CameraType
+            Camera.CameraType = Enum.CameraType.Scriptable
             
-            if TargetCFrame then
-                local TweenService = game:GetService("TweenService")
-                local RunService = game:GetService("RunService")
-                local Character = game.Players.LocalPlayer.Character
-                local Camera = workspace.CurrentCamera
+            local Speed = 200
+            local StartPos = Hrp.Position
+            local TargetPos = TargetCFrame.Position
+            local Distance = (StartPos - TargetPos).Magnitude
+            local Duration = Distance / Speed
+            local Elapsed = 0
+            
+            -- Kamera szögei
+            local Yaw = 0
+            local Pitch = 0
+            
+            -- Egér/ujj mozgatás figyelése (AZONNALI, simítás nélkül)
+            local InputConnection = UserInputService.InputChanged:Connect(function(input)
+                if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+                    Yaw = Yaw - input.Delta.X * 0.4
+                    Pitch = math.clamp(Pitch - input.Delta.Y * 0.4, -80, 80)
+                end
+            end)
+            
+            local RenderConnection
+            RenderConnection = RunService.RenderStepped:Connect(function(dt)
+                if not Character or not Character.Parent then
+                    if RenderConnection then RenderConnection:Disconnect() end
+                    if InputConnection then InputConnection:Disconnect() end
+                    Camera.CameraType = OriginalCameraType
+                    return
+                end
                 
-                if Character and Character:FindFirstChild("HumanoidRootPart") then
-                    local Hrp = Character.HumanoidRootPart
-                    local Speed = 200
-                    local Distance = (Hrp.Position - TargetCFrame.Position).Magnitude
-                    local TimeToTravel = Distance / Speed
-                    local OriginalCameraType = Camera.CameraType
-                    
-                    Camera.CameraType = Enum.CameraType.Scriptable
-                    
-                    local StartCameraCFrame = CameraOffset.CFrame
-                    local CameraOffset = StartCameraCFrame.Position - Hrp.Position
-                    local Tween = TweenService:Create(Camera, TweenInfo.new(TimeToTravel, Enum.EasingStyle.Linear) {
-                        CFrame = TargetCFrame + CameraOffset
-                    })
-                Tween:Play()
+                Elapsed = Elapsed + dt
+                local Alpha = math.min(Elapsed / Duration, 1)
                 
-                local Connection
-                Connection = RunService.RenderStepped:Connect(function()
-                    if Camera and Hrp and Hrp.Parent then
-                        Hrp.CFrame = Camera.CFrame * CFrame.new(0, 0, -10)
-                    end
-                end)
+                -- A karakter pozíciója
+                local NewPos = StartPos:Lerp(TargetPos, Alpha)
+                
+                -- A kamera távolsága a karaktertől
+                local DistanceFromChar = 12
+                
+                -- Kiszámoljuk a kamera pozícióját a szögek alapján
+                local YawRad = math.rad(Yaw)
+                local PitchRad = math.rad(Pitch)
+                
+                local Offset = Vector3.new(
+                    math.sin(YawRad) * math.cos(PitchRad),
+                    math.sin(PitchRad),
+                    math.cos(YawRad) * math.cos(PitchRad)
+                ) * DistanceFromChar
+                
+                local CameraPos = NewPos + Offset
+                
+                -- Beállítjuk a karaktert a kamera elé, és a kamerát is frissítjük
+                Hrp.CFrame = CFrame.new(NewPos, NewPos + (NewPos - CameraPos).Unit)
+                Camera.CFrame = CFrame.new(CameraPos, NewPos)
+                
+                -- Ha elértük a célt
+                if Alpha >= 1 then
+                    if RenderConnection then RenderConnection:Disconnect() end
+                    if InputConnection then InputConnection:Disconnect() end
+                    Hrp.CFrame = TargetCFrame
+                    Camera.CameraType = OriginalCameraType
+                end
+            end)
+        end
+    end
+    Library:Notification("Teleporting to: " .. tostring(SelectedIsland), 5, Color3.fromRGB(0, 255, 0))
+end
     })
 end
 
