@@ -35,9 +35,9 @@ local IslandPosition = {
     ["Skylands"] = CFrame.new(-5124.97998, 279.323273, -855.11499), 
     ["Prison"] = CFrame.new(5082.72754, 19.6027031, 738.082581), 
     ["Colosseum"] = CFrame.new(-1318.3927, 12.5325251, -2821.40259), 
-    ["Magma Village"] = CFrame.new(), 
-    ["Underwater City"] = CFrame.new(), 
-    ["Upper Skylands"] = CFrame.new(), 
+    ["Magma Village"] = CFrame.new(-5362.24707, 22.0109615, 8482.64062), 
+    ["Underwater City"] = CFrame.new(61375.7383, 24.984375, 1620.07214), 
+    ["Upper Skylands"] = CFrame.new(-5971.43311, 5469.20459, 2095.33276), 
     ["Fountain City"] = CFrame.new(5168.77441, 76.1401291, 4044.93726), 
 }
 
@@ -70,7 +70,7 @@ local SelectedIsland = nil
                 
                 if Character and Character:FindFirstChild("HumanoidRootPart") then
                     
-                    TweenService:Create(Character.HumanoidRootPart, TweenInfo.new(18, Enum.EasingStyle.Linear), {CFrame = TargetCFrame}):Play()
+                    TweenService:Create(Character.HumanoidRootPart, TweenInfo.new(40, Enum.EasingStyle.Linear), {CFrame = TargetCFrame}):Play()
                 end
             end
             Library:Notification("Teleporting to: " .. tostring(SelectedIsland), 5, Color3.fromRGB(0, 255, 0))
