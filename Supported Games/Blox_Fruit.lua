@@ -38,7 +38,7 @@ local IslandPosition = {
     ["Magma Village"] = CFrame.new(), 
     ["Underwater City"] = CFrame.new(), 
     ["Upper Skylands"] = CFrame.new(), 
-    ["Fountain City"] = CFrame.new(5168.77441, 76.1401291, 4044.93726, -0.89212501, 6.03106116e-08, -0.451788634, 5.79684603e-08, 1, 1.9025487e-08, 0.451788634, -9.21637877e-09, -0.89212501), 
+    ["Fountain City"] = CFrame.new(5168.77441, 76.1401291, 4044.93726), 
 }
 
 local SelectedIsland = nil
