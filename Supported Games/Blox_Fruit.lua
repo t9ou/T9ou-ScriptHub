@@ -64,13 +64,18 @@ local SelectedIsland = nil
             end
             
             local TargetCFrame = IslandPosition[SelectedIsland]
-            if TargetCFrame then 
+            
+            if TargetCFrame then
                 local TweenService = game:GetService("TweenService")
                 local Character = game.Players.LocalPlayer.Character
                 
                 if Character and Character:FindFirstChild("HumanoidRootPart") then
+                    local Hrp = Character.HumanoidRootPart
+                    local Speed = 200
+                    local Distance = (Hrp.Position - TargetCFrame.Position).Magnitude
+                    local TimeToTravel = Distance / Speed
                     
-                    TweenService:Create(Character.HumanoidRootPart, TweenInfo.new(40, Enum.EasingStyle.Linear), {CFrame = TargetCFrame}):Play()
+                    TweenService:Create(Hrp, TweenInfo.new(TimeToTravel, Enum.EasingStyle.Linear), {CFrame = TargetCFrame}):Play()
                 end
             end
             Library:Notification("Teleporting to: " .. tostring(SelectedIsland), 5, Color3.fromRGB(0, 255, 0))
