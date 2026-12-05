@@ -67,19 +67,32 @@ local SelectedIsland = nil
             
             if TargetCFrame then
                 local TweenService = game:GetService("TweenService")
+                local RunService = game:GetService("RunService")
                 local Character = game.Players.LocalPlayer.Character
+                local Camera = workspace.CurrentCamera
                 
                 if Character and Character:FindFirstChild("HumanoidRootPart") then
                     local Hrp = Character.HumanoidRootPart
                     local Speed = 200
                     local Distance = (Hrp.Position - TargetCFrame.Position).Magnitude
                     local TimeToTravel = Distance / Speed
+                    local OriginalCameraType = Camera.CameraType
                     
-                    TweenService:Create(Hrp, TweenInfo.new(TimeToTravel, Enum.EasingStyle.Linear), {CFrame = TargetCFrame}):Play()
-                end
-            end
-            Library:Notification("Teleporting to: " .. tostring(SelectedIsland), 5, Color3.fromRGB(0, 255, 0))
-        end
+                    Camera.CameraType = Enum.CameraType.Scriptable
+                    
+                    local StartCameraCFrame = CameraOffset.CFrame
+                    local CameraOffset = StartCameraCFrame.Position - Hrp.Position
+                    local Tween = TweenService:Create(Camera, TweenInfo.new(TimeToTravel, Enum.EasingStyle.Linear) {
+                        CFrame = TargetCFrame + CameraOffset
+                    })
+                Tween:Play()
+                
+                local Connection
+                Connection = RunService.RenderStepped:Connect(function()
+                    if Camera and Hrp and Hrp.Parent then
+                        Hrp.CFrame = Camera.CFrame * CFrame.new(0, 0, -10)
+                    end
+                end)
     })
 end
 
