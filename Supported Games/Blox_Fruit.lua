@@ -23,32 +23,106 @@ local FarmTab = Window:Page({Name = "Farm", Columns = 2})
 
 -- Chest Farm Start
 local ChestFarm = FarmTab:Section({Name = "Chest Farm", Side = 1})
-local EnableChestFarm = ChestFarm:Toggle({
-    Name = "Enable Chest Farm",
-    Default = false,
-    Flag = "EnableChestFarm",
-    Risky = false,
-    Callback = function(v) 
-        print("Chest Farm:"..tostring(v))
-        if v then
-            task.spawn(function()
-                local RunService = game:GetService("RunService")
-                local UserInputService = game:GetService("UserInputService")
+    local EnableChestFarm = ChestFarm:Toggle({
+        Name = "Enable Chest Farm",
+        Default = false,
+        Flag = "EnableChestFarm",
+        Risky = false,
+        Callback = function(v) 
+            print("Chest Farm:"..tostring(v))
+            if v then
+                task.spawn(function()
+                    local RunService = game:GetService("RunService")
+                    local UserInputService = game:GetService("UserInputService")
                 
-                while EnableChestFarm.Value do
-                    local Character = game.Players.LocalPlayer.Character
-                    if Character and Character:FindFirstChild("HumanoidRootPart") then
-                        local Hrp = Character.HumanoidRootPart
-                        local Camera = workspace.CurrentCamera
+                    while EnableChestFarm.Value do
+                        local Character = game.Players.LocalPlayer.Character
+                        if Character and Character:FindFirstChild("HumanoidRootPart") then
+                            local Hrp = Character.HumanoidRootPart
+                            local Camera = workspace.CurrentCamera
                         
-                        local ClosestChest = nil
-                        local ClosestDistance = math.huge
+                            local ClosestChest = nil
+                            local ClosestDistance = math.huge
                         
-                        for _, obj in ipairs(workspace:GetDescendants()) do
+                            for _, obj in ipairs(workspace:GetDescendants()) do
+                                if obj.Name:find("Chest") and obj:IsA("MeshPart") or obj.Name:find("Chest") and obj:IsA("Part") then
+                                    local Distance = (Hrp.Position - obj.Position).Magnitude
+                                    if Distance < ClosestDistance then
+                                        ClosestDistance = Distance
+                                        ClosestChest = obj
+                                    end
+                                end
+                            end
+                        
+                            if ClosestChest then
+                                local TargetPos = ClosestChest.Position
+                                local StartPos = Hrp.Position
+                                local Distance = (StartPos - TargetPos).Magnitude
+                                local Speed = 175
+                                local Duration = Distance / Speed
+                                local Elapsed = 0
                             
-            )
-    end
-})
+                                local OriginalCameraType = Camera.CameraType
+                                Camera.CameraType = Enum.CameraType.Scriptable
+                            
+                                local Yaw = 0
+                                local Pitch = 0
+                            
+                                local InputConnection = UserInputService.InputChanged:Connect(function(input)
+                                    if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+                                        Yaw = Yaw - input.Delta.X * 0.4
+                                        Pitch = math.clamp(Pitch - input.Delta.Y * 0.4, -80, 80)
+                                    end
+                                end)
+                            
+                                local RenderConnection
+                                RenderConnection = RunService.RenderStepped:Connect(function(dt)
+                                    if not Character or not Character.Parent or not EnableChestFarm.Value then
+                                        if RenderConnection then RenderConnection:Disconnect() end
+                                        if InputConnection then InputConnection:Disconnect() end
+                                        Camera.CameraType = OriginalCameraType
+                                        return
+                                    end
+                                
+                                    Elapsed = Elapsed + dt
+                                    local Alpha = math.min(Elapsed / Duration, 1)
+                                
+                                    local NewPos = StartPos:Lerp(TargetPos, Alpha)
+                                    Hrp.CFrame = CFrame.new(NewPos)
+                                
+                                    local DistanceFromChar = 12
+                                    local YawRad = math.rad(Yaw)
+                                    local PitchRad = math.rad(Pitch)
+                                
+                                    local Offset = Vector3.new(
+                                        math.sin(YawRad) * math.cos(PitchRad), 
+                                        math.sin(PitchRad), 
+                                        math.cos(YawRad) * math.cos(PitchRad)
+                                    ) * DistanceFromChar
+                                
+                                    local CameraPos = NewPos + Offset
+                                
+                                    Camera.CFrame = CFrame.new(CameraPos, NewPos)
+                                
+                                    if Alpha >= 1 then
+                                        if RenderConnection then RenderConnection:Disconnect() end
+                                        if InputConnection then InputConnection:Disconnect() end
+                                    
+                                        Hrp.CFrame = CFrame.new(TargetPos)
+                                        Camera.CameraType = OriginalCameraType
+                                        break
+                                    end
+                                end)
+                            
+                                RenderConnection.Completed:Wait()
+                            end
+                        end
+                        task.wait(0.5)
+                    end
+                end)
+        e   nd
+        end
+    })
 -- Chest Farm End
 end
 --=========================
