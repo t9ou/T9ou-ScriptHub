@@ -30,6 +30,23 @@ local EnableChestFarm = ChestFarm:Toggle({
     Risky = false,
     Callback = function(v) 
         print("Chest Farm:"..tostring(v))
+        if v then
+            task.spawn(function()
+                local RunService = game:GetService("RunService")
+                local UserInputService = game:GetService("UserInputService")
+                
+                while EnableChestFarm.Value do
+                    local Character = game.Players.LocalPlayer.Character
+                    if Character and Character:FindFirstChild("HumanoidRootPart") then
+                        local Hrp = Character.HumanoidRootPart
+                        local Camera = workspace.CurrentCamera
+                        
+                        local ClosestChest = nil
+                        local ClosestDistance = math.huge
+                        
+                        for _, obj in ipairs(workspace:GetDescendants()) do
+                            
+            )
     end
 })
 -- Chest Farm End
