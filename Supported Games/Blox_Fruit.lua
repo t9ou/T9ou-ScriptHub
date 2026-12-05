@@ -15,7 +15,25 @@ local Window = Library:Window({
         Speed = 1
     }
 })
+--=========================
+-- Farm Tab
+--=========================
+do
+local FarmTab = Window:Page({Name = "Farm", Columns = 2})
 
+-- Chest Farm Start
+local ChestFarm = FarmTab:Section({Name = "Chest Farm", Side = 1})
+local EnableChestFarm = ChestFarm:Toggle({
+    Name = "Enable Chest Farm",
+    Default = false,
+    Flag = "EnableChestFarm",
+    Risky = false,
+    Callback = function(v) 
+        print("Chest Farm:"..tostring(v))
+    end
+})
+-- Chest Farm End
+end
 --=========================
 -- Teleport Tab
 --=========================
@@ -135,6 +153,4 @@ local SelectedIsland = nil
         end
     })
 end
-
-
 end
