@@ -21,6 +21,6 @@ local Window = Library:Window({
 --========================= -->
 do
 local AutoSpinTab = Window:Page({Name = "Auto Spin", Columns = 2})
-local AutoSpinSection = AutoSpinTab:Section({Name = "Auto Spins", Side = 1})
+local AutoSpinSection = AutoSpinTab:Section({Name = "Auto Spins Elements", Side = 1})
 end
 end
