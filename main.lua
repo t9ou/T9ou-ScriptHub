@@ -1,4 +1,5 @@
-if game.PlaceId == 119259569670784 then
-    print("Sniper Arena")
-    loadstring(game:HttpGet("https://raw.githubusercontent.com/t9ou/T9ou-ScriptHub/main/Supported%20Games/Sniper_Arena.lua"))()
-end
+SGV2-hOLqTVDbgjduESMMXblNS6ssjryW6Lp70vKq7Y1m0irwwMC5xeAyheiFzwbNRnXm3V6DtrNnhvRsUYa5XDqaip35J7NwaMIWIdlyv
+1d0Cknkb5bvwjctIJiIKqyofDkBBhs8F4HKtR1UD44slohzJ7Xamg87Ld5jc852eeO7VV2DuiA3ThIp46fBnGkPY5IwUg4oOYSgNiPTSnj
+vkND6K9zlEB6MPhVEkZcRStmjHI6Jn2XchYEKsaPW3pttJw2tUkKhSEA4B9UMxPfBBJ6sBwAf6ULMksUXE9uHNvl2DgTXgLfl67IEnwnvE
+ZnSDT2asiNwgSuNpL1l0w8OkbLSwUKuyF93vAJ9kwW3M4ZGTOVLdc2scM1Csv2QiUKgSfTAWg9oWNYY3pgARpdHRCKF0omaxyqB9mlJeJq
+lBtbxPlDnsw7juPCKj6wHlstFViy58Qo3r94zubHilmrYUW54w0XESadkFhG8C2Hj81CyvR8wFce
